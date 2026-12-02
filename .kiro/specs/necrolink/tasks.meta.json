@@ -1,5 +1,18 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "2.1 Write PBT: idempotence — `normalize(normalize(u)).url === normalize(u).url` for `fc.webUrl()` inputs (100 runs)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796168945111
+    },
+    "2.2 Write PBT: normalized output is a valid URL — `new URL(result.url)` does not throw (100 runs)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796168950036
+    },
+    "2.3 Write PBT: tracking parameters are stripped — inject any subset of tracking keys into `fc.webUrl()` and assert none appear in normalized output (100 runs)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796168956539
+    }
+  },
   "executionHistory": {
     "1. Scaffold the project": [
       {
@@ -16,6 +29,49 @@
         "executionId": "759c683f-7fe4-4b93-8b00-e2eda4707ab4",
         "chatSessionId": "sess_2cd72931-589e-453d-9249-1bf4a0357047",
         "timestamp": 1796137998192
+      }
+    ],
+    "2. Implement `lib/url.ts` and SSRF guard": [
+      {
+        "executionId": "75d8d482-f2d9-4f6d-94b3-c880c291c68f",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796167291154
+      },
+      {
+        "executionId": "75d8d482-f2d9-4f6d-94b3-c880c291c68f",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796168981546
+      },
+      {
+        "executionId": "1a28bc60-4960-44f6-8fd0-b3b86f766f05",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796172579974
+      },
+      {
+        "executionId": "1a28bc60-4960-44f6-8fd0-b3b86f766f05",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796172671549
+      }
+    ],
+    "2.1 Write PBT: idempotence — `normalize(normalize(u)).url === normalize(u).url` for `fc.webUrl()` inputs (100 runs)": [
+      {
+        "executionId": "75d8d482-f2d9-4f6d-94b3-c880c291c68f",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796168971973
+      }
+    ],
+    "2.2 Write PBT: normalized output is a valid URL — `new URL(result.url)` does not throw (100 runs)": [
+      {
+        "executionId": "75d8d482-f2d9-4f6d-94b3-c880c291c68f",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796168976679
+      }
+    ],
+    "2.3 Write PBT: tracking parameters are stripped — inject any subset of tracking keys into `fc.webUrl()` and assert none appear in normalized output (100 runs)": [
+      {
+        "executionId": "75d8d482-f2d9-4f6d-94b3-c880c291c68f",
+        "chatSessionId": "sess_edbce4d1-6458-40c8-ad99-c4dc5b765315",
+        "timestamp": 1796168981483
       }
     ]
   }

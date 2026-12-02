@@ -20,7 +20,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
   - Verify `npm test -- --run` exits 0
   - _Requirements: 9.3_
 
-- [ ] 2. Implement `lib/url.ts` and SSRF guard
+- [x] 2. Implement `lib/url.ts` and SSRF guard
   - Define and export all shared TypeScript interfaces used throughout the project (`ApiResult<T>`, `VitalsStatus`, `DeadReason`, `VitalsResult`, `Snapshot`, `SeanceResult`, `ResurrectedPage`, `LinkStatus`, `AutopsyResult`, `NormalizeResult`) in `lib/types.ts`
   - Implement `normalizeUrl(input: string): NormalizeResult` in `lib/url.ts`:
     - Prepend `http://` when no scheme is present
@@ -30,13 +30,13 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - Return `{ ok: false, reason: 'invalid-url' }` for unparseable inputs
     - Return `{ ok: false, reason: 'invalid-scheme' }` for non-http/https schemes
   - Implement `isSsrfBlocked(hostname: string): Promise<boolean>` using `dns.promises.lookup`; block `127.0.0.0/8`, `::1`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `fe80::/10`, `169.254.169.254`
-  - [ ] 2.1 Write PBT: idempotence — `normalize(normalize(u)).url === normalize(u).url` for `fc.webUrl()` inputs (100 runs)
+  - [x] 2.1 Write PBT: idempotence — `normalize(normalize(u)).url === normalize(u).url` for `fc.webUrl()` inputs (100 runs)
     - **Property 1: URL normalization is idempotent**
     - **Validates: Requirements 1.7, 12.1**
-  - [ ] 2.2 Write PBT: normalized output is a valid URL — `new URL(result.url)` does not throw (100 runs)
+  - [x] 2.2 Write PBT: normalized output is a valid URL — `new URL(result.url)` does not throw (100 runs)
     - **Property 2: Normalized URLs are themselves valid URLs**
     - **Validates: Requirements 1.1, 1.3, 1.4, 1.6, 12.2**
-  - [ ] 2.3 Write PBT: tracking parameters are stripped — inject any subset of tracking keys into `fc.webUrl()` and assert none appear in normalized output (100 runs)
+  - [x] 2.3 Write PBT: tracking parameters are stripped — inject any subset of tracking keys into `fc.webUrl()` and assert none appear in normalized output (100 runs)
     - **Property 3: Tracking parameters are stripped from all valid URLs**
     - **Validates: Requirements 1.2, 12.1**
   - [ ]* 2.4 Write example-based fixture tests from `docs/demo-urls.md`

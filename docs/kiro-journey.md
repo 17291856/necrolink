@@ -40,3 +40,14 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Kiro ran `create-next-app` correctly (Next.js 16.4, React 19, Tailwind 4), but its terminal gave up waiting on a slow `npm install` and started retrying workarounds (`scaffold.bat`). Those were rejected. The install had actually succeeded in the background; the scaffold was moved into the repo and the remaining dependencies installed manually (`@types/node` bumped to 24 to satisfy vitest 5).
 - Lesson: long-running installs are better run outside the agent loop; keep the agent on code.
 - Kiro then finished the rest of task 1 (vitest config, smoke test, folders). Review caught that `globals: true` tests type-check fine under vitest but fail `tsc` (`Cannot find name 'it'`), which would have broken `next build` on deploy day → added `vitest-globals.d.ts`.
+
+## 6. Task 2: URL normalizer + SSRF guard
+- Kiro dispatched a `spec-task-execution` sub-agent: wrote `lib/types.ts`, `lib/url.ts`, and three fast-check properties (idempotence, valid output, tracking params stripped). All green, 2.74 credits.
+- Kiro's terminal hit two Windows snags on its own (`&&` not valid in Windows PowerShell 5.1, then `npm.ps1` blocked by execution policy) and recovered by switching to `cmd /c`.
+- Review probed the code with hostile inputs. All three PBTs passed, but they only generate `http(s)` URLs (`fc.webUrl()`), so they never reached the scheme branch:
+  - `ftp://example.com/x` → accepted as `http://ftp//example.com/x` (scheme check was `startsWith('http://')`, so any other scheme got `http://` glued on front). Same for `file:///etc/passwd` and even `HTTP://Example.com`.
+  - SSRF guard missed `0.0.0.0` (reaches localhost on Linux), IPv4-mapped IPv6 (`::ffff:127.0.0.1`), and IPv6 unique-local `fc00::/7`, which includes AWS's IPv6 metadata address `fd00:ec2::254`.
+- Fix direction: detect a scheme with `^[a-z][a-z\d+.-]*://` (case-insensitive) before deciding to prepend, and replace hand-written CIDR math with Node's `net.BlockList`, which also matches IPv4-mapped IPv6 against IPv4 rules. Plus a "non-http schemes are rejected" property and SSRF example tests so this stays fixed.
+- Lesson: a property is only as strong as its generator. `fc.webUrl()` can't find bugs in inputs it never produces.
+- Sent the findings back as one chat prompt. Kiro fixed both in 2 minutes (2.46 credits): `HAS_SCHEME` + dangerous-scheme regexes, `net.BlockList` with 0.0.0.0/8, 100.64/10, `::`, fc00::/7, bracket stripping. It added Property 1b (non-http schemes always rejected) and 16 example tests. 4 → 21 tests.
+- Re-ran the hostile-input probe: every case now correct, including the hex mapped form `::ffff:7f00:1` that the new tests don't cover.
