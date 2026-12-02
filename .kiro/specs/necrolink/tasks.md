@@ -104,7 +104,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - **Property 4: `pickSnapshot` returns the newest candidate with sufficient content**
     - **Validates: Requirements 3.2, 3.3, 3.10, 12.3**
 
-- [ ] 5. Implement vitals classifier and `POST /api/vitals`
+- [x] 5. Implement vitals classifier and `POST /api/vitals`
   - Implement `classifyVitals(url: string): Promise<ApiResult<VitalsResult>>` (can live in `lib/vitals.ts`):
     - Call `normalizeUrl`; return early on `{ ok: false }` with the reason
     - Resolve hostname via `dns.promises.lookup`; return `{ ok: false, reason: 'ssrf-blocked' }` if blocked

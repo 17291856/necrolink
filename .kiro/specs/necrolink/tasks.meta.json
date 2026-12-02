@@ -181,6 +181,18 @@
         "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
         "timestamp": 1796174445749
       }
+    ],
+    "5. Implement vitals classifier and `POST /api/vitals`": [
+      {
+        "executionId": "691efe09-f966-433f-bd2b-241dea39109c",
+        "chatSessionId": "sess_adf4eea8-73ad-4cba-bc32-a434fbf155b2",
+        "timestamp": 1796186807965
+      },
+      {
+        "executionId": "691efe09-f966-433f-bd2b-241dea39109c",
+        "chatSessionId": "sess_adf4eea8-73ad-4cba-bc32-a434fbf155b2",
+        "timestamp": 1796187150021
+      }
     ]
   }
 }

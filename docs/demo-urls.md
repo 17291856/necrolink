@@ -30,7 +30,7 @@ Backup hero: `http://www.dmoz.org/Arts/Animation/` (last good `20170313135816`, 
 | `http://www.altavista.com/` | 301 → `https://search.yahoo.com/?fr=altavista` | **soft-dead** | 1996–2026 |
 | `http://www.plurk.com/` | 301 → `https://www.plurk.com/` (same host, https) | alive | — |
 | `http://www.webs-tv.net/` | 403 (bot block) | unknown, not dead | 2000–2026 |
-| `http://www.google.com/reader/` | 301 → `/reader/about/` (same domain, different path) | alive (moved); use "look up archives anyway" → **no snapshots** → test the "nothing to summon" empty state | none |
+| `http://www.google.com/reader/` | 301 → `https://www.google.com/reader/about/` → **404** (re-checked Dec 2; `/reader/about/` is gone too) | dead (http-404) | check |
 
 ## Spec implications
 
