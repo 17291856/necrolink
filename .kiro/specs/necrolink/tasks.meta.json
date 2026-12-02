@@ -95,6 +95,13 @@
         "chatSessionId": "sess_556ed8eb-832b-47ee-b693-144a52e05efd",
         "timestamp": 1796173448940
       }
+    ],
+    "4. Implement `lib/extract.ts` (Readability, sanitization, link rewriting, outbound link extraction)": [
+      {
+        "executionId": "d98e967b-aea1-43b9-95e0-9b87903748b2",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796173568355
+      }
     ]
   }
 }

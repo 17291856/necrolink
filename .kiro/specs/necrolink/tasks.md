@@ -59,12 +59,12 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - URL format: `https://web.archive.org/web/<timestamp>id_/<url>`
     - 20-second timeout; same User-Agent header
     - On non-2xx or timeout: return `{ ok: false, reason: 'fetch-failed' }`
-  - [ ]* 3.1 Write unit tests for retry logic (mocked fetch; assert CDX called twice on 503)
+  - [x]* 3.1 Write unit tests for retry logic (mocked fetch; assert CDX called twice on 503)
     - _Requirements: 3.4, 9.6_
-  - [ ]* 3.2 Write unit tests for cache hit/miss (assert second call to `fetchCdx` for same URL does not call fetch again)
+  - [x]* 3.2 Write unit tests for cache hit/miss (assert second call to `fetchCdx` for same URL does not call fetch again)
     - _Requirements: 9.5_
 
-- [ ] 4. Implement `lib/extract.ts` (Readability, sanitization, link rewriting, outbound link extraction)
+- [-] 4. Implement `lib/extract.ts` (Readability, sanitization, link rewriting, outbound link extraction)
   - Define `SANITIZE_CONFIG` for `sanitize-html`:
     - `allowedTags`: `p`, `h1`–`h6`, `a`, `ul`, `ol`, `li`, `blockquote`, `pre`, `code`, `strong`, `em`, `b`, `i`, `u`, `s`, `table`, `thead`, `tbody`, `tr`, `th`, `td`, `img`, `figure`, `figcaption`, `dl`, `dt`, `dd`, `hr`, `br`, `span`, `div`, `section`, `article`
     - `allowedAttributes`: `a: ['href','title']`, `img: ['src','alt','title','width','height']`, `td/th: ['colspan','rowspan']`
