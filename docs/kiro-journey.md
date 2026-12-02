@@ -51,3 +51,14 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Lesson: a property is only as strong as its generator. `fc.webUrl()` can't find bugs in inputs it never produces.
 - Sent the findings back as one chat prompt. Kiro fixed both in 2 minutes (2.46 credits): `HAS_SCHEME` + dangerous-scheme regexes, `net.BlockList` with 0.0.0.0/8, 100.64/10, `::`, fc00::/7, bracket stripping. It added Property 1b (non-http schemes always rejected) and 16 example tests. 4 → 21 tests.
 - Re-ran the hostile-input probe: every case now correct, including the hex mapped form `::ffff:7f00:1` that the new tests don't cover.
+
+## 7. Task 3: Wayback client
+- Kiro wrote `lib/wayback.ts` in one pass: CDX query with the exact params from the spec, User-Agent, retry once on 503/504, module-level cache, `id_` raw snapshot fetch. Optional tests 3.1/3.2 skipped.
+- Review found two issues:
+  - **Timeout stops too early**: the CDX timer is cleared as soon as headers arrive, so a stalled body (`res.json()`) has no timeout and could hang until Vercel kills the function.
+  - **Big5 mojibake**: `res.text()` always decodes UTF-8. Checked real snapshots: the 2017 demo pages are UTF-8, but `tw.yahoo.com` in 2003 is `charset=big5`, and the "try an earlier snapshot" fallback walks *toward* older, more-likely-Big5 pages. For a tool about the old Taiwanese web, that's the core audience.
+- Lesson: domain knowledge (Taiwan's Big5 era) catches bugs that generic tests don't.
+- Kiro's fix (one chat prompt): `AbortSignal.timeout()` covers the whole request including the body; new pure `decodeHtml(bytes, contentType)` picks header charset → `<meta>` charset → UTF-8 and decodes with `TextDecoder`. Added `tests/wayback.test.ts`: retry (503→200, 503×2, 404 no retry, fake timers), cache, parsing, Big5 decoding, User-Agent. All fetches mocked. 21 → 35 tests.
+- Live check through the real code: `tw.yahoo.com` 2003 now decodes to title "Yahoo!奇摩", 825 CJK characters, 0 replacement characters.
+- The live check also caught a **spec bug** that mocked tests never could: CDX `limit=300` returns the *oldest* 300 captures. For blog.yam.com that meant "newest snapshot = 2007" when the real last capture is 2017. CDX needs `limit=-300` for the latest 300. One-character fix, applied by hand to the code, `tasks.md` and `design.md`.
+- Lesson: mocks prove the code does what the spec says; only a real request proves the spec is right.

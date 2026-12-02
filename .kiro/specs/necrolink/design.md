@@ -92,7 +92,7 @@ sequenceDiagram
     V-->>B: {ok:true, data: {status:'dead', reason:'dns'}}
 
     B->>S: GET /api/seance?url=...
-    S->>IA: CDX query (limit=300, filter=statuscode:200)
+    S->>IA: CDX query (limit=-300 = latest 300, filter=statuscode:200)
     IA-->>S: JSON snapshot list
     S-->>B: {ok:true, data:{snapshots:[...], selected:{...}}}
 

@@ -45,10 +45,10 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - Test that IDN hostnames are preserved as punycode
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 12.4_
 
-- [ ] 3. Implement `lib/wayback.ts`
+- [x] 3. Implement `lib/wayback.ts`
   - Define `Snapshot` type (re-export from `lib/types.ts`)
   - Implement `fetchCdx(url: string): Promise<ApiResult<Snapshot[]>>`:
-    - CDX endpoint: `https://web.archive.org/cdx/search/cdx?url=<url>&output=json&filter=statuscode:200&collapse=timestamp:8&limit=300&fl=timestamp,length,original`
+    - CDX endpoint: `https://web.archive.org/cdx/search/cdx?url=<url>&output=json&filter=statuscode:200&collapse=timestamp:8&limit=-300&fl=timestamp,length,original`
     - 20-second timeout; `User-Agent: Necrolink/1.0 (+https://github.com/necrolink)`
     - Parse CDX JSON rows (skip header row); map to `Snapshot[]`
     - Sort descending by timestamp before caching
