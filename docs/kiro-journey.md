@@ -109,3 +109,6 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Wired `app/page.tsx` (Summon screen with 3 one-click relic chips, progressive 10-link autopsy batches, and AbortController run cancellation) and `app/r/[...url]/page.tsx` (Next.js 16 async `params`/`searchParams` wrapped in `<Suspense>` for Cache Components compatibility, backed by `lib/permalink.ts` + 4 tests in `tests/permalink.test.ts`).
 - Implemented Markdown export via `turndown` with YAML frontmatter (`title`, `originalUrl`, `lastSeenAlive`, `archiveUrl`), Copy Citation URL, and Copy Permalink buttons.
 - Fixed an ESLint `react-hooks/set-state-in-effect` error in `SeanceWorkspace.tsx` and an unused `dns` import warning in `lib/vitals.ts`. `npm run lint`, `npx tsc --noEmit`, `npx vitest run` (118 tests), and `npm run build` all pass.
+
+## 14. Task 11: README.md (Dec 2)
+- Replaced the `create-next-app` boilerplate `README.md` with Necrolink documentation: 5-step séance overview, honest Kiro usage summary (Steering, Spec, PBTs, Tasks 1–5 in Kiro + Tasks 6–12 by hand to spec), tech stack table, local development/verification commands, Internet Archive attribution, and MIT license badge.

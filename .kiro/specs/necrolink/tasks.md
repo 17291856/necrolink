@@ -235,7 +235,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - "Copy Citation URL": copy `page.archiveUrl` to clipboard; show a brief "Copied!" confirmation label for 2 seconds
     - _Requirements: 6.1, 6.2, 6.5_
 
-- [ ] 11. Write README
+- [x] 11. Write README
   - Project name ("Necrolink — the dead-link necromancer"), one-liner, screenshot/GIF placeholder
   - Live Vercel demo URL (placeholder until deployed)
   - "How it works" section: Summon → Séance → Resurrection → Autopsy → Export (5-step flow)
