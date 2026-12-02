@@ -142,7 +142,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - Test normal list returns snapshots sorted descending with `selected === snapshots[0]`
     - _Requirements: 3.1, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 12.8_
 
-- [ ] 7. Implement `GET /api/resurrect` with `pickSnapshot` fallback
+- [x] 7. Implement `GET /api/resurrect` with `pickSnapshot` fallback
   - Create `app/api/resurrect/route.ts`:
     - `export const maxDuration = 60`
     - Read `url` and `ts` from `searchParams`; call `normalizeUrl`; return early on error
@@ -162,7 +162,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
       - `extractedCharCount`: character count of extracted text content
       - `outboundLinks`: from `extractContent`
     - Return `{ ok: true, data: ResurrectedPage }`; on all failures return `{ ok: false, reason: 'fetch-failed' | 'extract-failed' }`
-  - [ ]* 7.1 Write unit test for fallback path
+  - [x]* 7.1 Write unit test for fallback path
     - First snapshot returns < 200 chars; second returns ≥ 200 chars; assert `result.data.timestamp` equals second snapshot's timestamp
     - Mock `fetchSnapshot` and `getCachedCdx`
     - _Requirements: 3.2, 4.7, 4.8, 4.9, 12.3_

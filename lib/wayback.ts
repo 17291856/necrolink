@@ -168,14 +168,16 @@ function parseCharsetFromMeta(html: string): string | null {
  */
 export async function fetchSnapshot(
   timestamp: string,
-  url: string
+  url: string,
+  timeoutMs = SNAPSHOT_TIMEOUT_MS
 ): Promise<ApiResult<string>> {
   const snapshotUrl = `https://web.archive.org/web/${timestamp}id_/${url}`;
+  const effectiveTimeout = Math.max(1, Math.floor(timeoutMs));
 
   try {
     const res = await fetch(snapshotUrl, {
       headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(SNAPSHOT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(effectiveTimeout),
     });
 
     if (!res.ok) {

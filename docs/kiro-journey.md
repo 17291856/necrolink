@@ -93,3 +93,8 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Implemented `app/api/seance/route.ts` and `tests/seance.test.ts` (7 mocked unit tests covering empty/header-only CDX responses, 503 retry → `cdx-unavailable`, descending sort + `selected === snapshots[0]`, URL normalization, missing URL, and dangerous schemes).
 - Live-verified against the Next.js dev server: DMOZ Taiwan returned 246 snapshots (`20170316101142` selected), blog.yam.com returned 300 (`20170514155807`), wretch.cc returned 300 (`20131210231814`), and an unarchived URL returned `no-snapshots`.
 - **Turbopack import fix**: Next.js 16 Turbopack failed to resolve `.js`-suffixed relative TypeScript imports (meaning `/api/vitals` had been broken inside Next.js even though Vitest passed). Removed `.js` suffixes across `app/`, `lib/`, and `tests/`, and verified `/api/vitals` live (DMOZ → `dead/dns`). 89 tests pass, `npx tsc --noEmit` clean.
+
+## 11. Task 7: GET /api/resurrect with snapshot fallback (Dec 2)
+- Added optional `timeoutMs` parameter to `fetchSnapshot` in `lib/wayback.ts` so the route's 50 s total budget caps each attempt at `min(20 s, remainingBudget)`.
+- Implemented `lib/resurrect.ts` (`isValidTimestamp`, `parseTimestampToIso`, `resurrectWithFallback`) and `app/api/resurrect/route.ts` (`maxDuration = 60`). Warms the CDX cache when cold (for `/r/<url>` permalink loads), tries up to 2 earlier cached snapshots if extracted content is under 200 visible chars, and returns the best non-empty sanitized fallback when all 3 attempts are short.
+- Added 13 mocked unit/route tests in `tests/resurrect.test.ts` (including task 7.1 fallback scenario, cold-cache warming, 3-attempt cap, error states, and query validation). 102 tests pass, `npx tsc --noEmit` clean.
