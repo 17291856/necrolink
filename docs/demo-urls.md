@@ -11,6 +11,7 @@ Probed on 2026-12-01 (Taiwan). Use these as fixtures for the vitals classifier a
 - **Correction (Dec 2, task 4 review):** run through the real extractor, this page has **no listed sites**. It is a category hub (subcategory links only, all dmoz.org). Its 11 outbound links are DMOZ's "search this on other engines" box (AOL, Ask, Bing, DuckDuckGo, Gigablast, Google, Ixquick, Yahoo, Yandex, Yippy) + Twitter. Still a usable story ("even the search engines it recommended are dying": Gigablast, Ixquick→Startpage, Yippy), but decide after task 8 using measured dead rates.
 - Candidates with real site listings (2017 snapshots): `Regional/Asia/Taiwan/News_and_Media/` (6 listings: cna.com.tw, etaiwannews, taiwansnews.net, BBC 2000 article, topix), `Regional/Asia/Taiwan/Travel_and_Tourism/` (4: taiwanho.com, sinica.edu.tw/tit, taiwan.net.tw, dennisflood.com), `Arts/Animation/` (5).
 - Older snapshot `Regional/Asia/Taiwan/` @ `20070110032113`: 18 outbound, search box points to AltaVista, a9.com, Clusty, Lycos, mostly dead now. Strong autopsy candidate.
+- `blog.yam.com` @ `20170514155807` starts with `<meta http-equiv="refresh" content="0;url=http://tian.yam.com">` before `<!DOCTYPE>`: the last capture is a redirect page to yam's 天空部落 portal. Good real-world fixture for parser robustness.
 - `tw.dir.yahoo.com` (Yahoo!奇摩分類) is soft-dead (301 → tw.yahoo.com) but its category-page URLs weren't found in the archive; skip.
 
 Backup hero: `http://www.dmoz.org/Arts/Animation/` (last good `20170313135816`, 20 outbound links).

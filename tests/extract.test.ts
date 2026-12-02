@@ -490,3 +490,47 @@ describe('extractContent — Property 5b (full pipeline sanitization)', () => {
     );
   });
 });
+
+// ─────────────────────────────────────────────────────────────
+// rewriteLinks — fragment robustness (crash fix for null documentElement)
+// ─────────────────────────────────────────────────────────────
+
+describe('rewriteLinks — fragment robustness', () => {
+  const ts = '20170514155807';
+  const origin = 'http://blog.yam.com/';
+
+  it('does not throw on a bare HTML fragment', () => {
+    expect(() =>
+      rewriteLinks('<a href="/x">x</a><p>t</p>', ts, origin),
+    ).not.toThrow();
+  });
+
+  it('does not throw on plain text input', () => {
+    expect(() => rewriteLinks('hello', ts, origin)).not.toThrow();
+  });
+
+  it('does not throw on empty string', () => {
+    expect(() => rewriteLinks('', ts, origin)).not.toThrow();
+  });
+
+  it('output contains no <html> or <body> wrapper tags', () => {
+    const result = rewriteLinks('<a href="/x">x</a><p>t</p>', ts, origin);
+    expect(result).not.toMatch(/<html[\s>]/i);
+    expect(result).not.toMatch(/<body[\s>]/i);
+  });
+});
+
+// Regression: real blog.yam.com 20170514155807 snapshot starts with a
+// <meta refresh> before <!DOCTYPE>; linkedom's body getter threw on it.
+describe('extractContent — meta refresh before doctype (blog.yam.com 2017)', () => {
+  it('does not throw and counts visible text', () => {
+    const html =
+      '<meta http-equiv="refresh" content="0;url=http://tian.yam.com" />\n\n' +
+      '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n' +
+      '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>天空部落</title></head>' +
+      '<body><p>推薦部落格 熱門部落格</p></body></html>';
+    const r = extractContent(html, '20170514155807', 'http://blog.yam.com/');
+    expect(r.charCount).toBeGreaterThan(0);
+    expect(r.title).toBe('天空部落');
+  });
+});

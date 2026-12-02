@@ -52,8 +52,10 @@ export function sanitizeContent(html: string): string {
  * collapses whitespace, then measures the result.
  */
 export function visibleTextLength(html: string): number {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  const textContent = doc.body?.textContent || doc.documentElement?.textContent || '';
+  // parseFragment: a bare parse throws in linkedom's `body` getter for some real
+  // pages (e.g. blog.yam.com 2017 starts with <meta refresh> before <!DOCTYPE>).
+  const doc = parseFragment(html);
+  const textContent = doc.body?.textContent || '';
   const text = textContent.replace(/\s+/g, ' ').trim();
   return text.length;
 }
@@ -61,6 +63,17 @@ export function visibleTextLength(html: string): number {
 // ─────────────────────────────────────────────────────────────
 // rewriteLinks
 // ─────────────────────────────────────────────────────────────
+
+/**
+ * Parse an HTML fragment safely by wrapping it in a full document shell.
+ * This prevents linkedom from returning a null documentElement for bare fragments.
+ */
+function parseFragment(html: string) {
+  return new DOMParser().parseFromString(
+    `<!doctype html><html><head></head><body>${html}</body></html>`,
+    'text/html',
+  );
+}
 
 /**
  * Rewrite <img src> to Wayback image proxy format and same-site <a href>
@@ -71,8 +84,7 @@ export function rewriteLinks(
   timestamp: string,
   originalUrl: string,
 ): string {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
+  const doc = parseFragment(html);
 
   const originalDomain = getDomain(originalUrl);
 
@@ -127,7 +139,7 @@ export function rewriteLinks(
     // else: outbound or un-rewriteable — leave unchanged
   }
 
-  return doc.documentElement.outerHTML;
+  return doc.body.innerHTML;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -195,11 +207,16 @@ export function extractOutboundLinks(
  * 4. Extract outbound links from raw HTML on a separate parse
  */
 export function extractContent(
-  html: string,
+  rawHtml: string,
   timestamp: string,
   originalUrl: string,
 ): { content: string; title: string; charCount: number; outboundLinks: string[] } {
   const parser = new DOMParser();
+
+  // Drop junk before <!DOCTYPE>/<html>. Real case: blog.yam.com 2017 starts with a
+  // <meta refresh> line, which linkedom turns into the root element (empty <body>).
+  const docStart = rawHtml.search(/<!doctype|<html[\s>]/i);
+  const html = docStart > 0 ? rawHtml.slice(docStart) : rawHtml;
 
   // Parse #1 — Readability (MUTATES the doc it receives)
   const doc1 = parser.parseFromString(html, 'text/html');
