@@ -122,12 +122,12 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
   - Create `app/api/vitals/route.ts`:
     - `export const maxDuration = 60`
     - Parse `{ url }` from JSON body; call `classifyVitals`; return `ApiResult<VitalsResult>` JSON
-  - [ ] 5.1 Write example-based mock tests for each row in `docs/demo-urls.md` (REQUIRED: the soft-death / unknown rules are the core logic)
+  - [x] 5.1 Write example-based mock tests for each row in `docs/demo-urls.md` (REQUIRED: the soft-death / unknown rules are the core logic)
     - Mock `fetch` and `dns.promises.lookup` via `vi.mock`/`vi.spyOn`
     - Cover: DNS dead, HTTP 404, soft-dead redirect, same-domain redirect (alive), 403 (unknown)
     - _Requirements: 2.1–2.11, 8.2, 8.3, 12.5, 12.6_
 
-- [ ] 6. Implement `GET /api/seance`
+- [x] 6. Implement `GET /api/seance`
   - Create `app/api/seance/route.ts`:
     - `export const maxDuration = 60`
     - Read `url` from `searchParams`; call `normalizeUrl`; return early on error
@@ -136,7 +136,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - If snapshot list is empty: return `{ ok: false, reason: 'no-snapshots' }`
     - Set `selected = snapshots[0]` (most recent, already sorted descending by `fetchCdx`)
     - Return `{ ok: true, data: { snapshots, selected } }`
-  - [ ]* 6.1 Write unit tests with mocked CDX responses
+  - [x]* 6.1 Write unit tests with mocked CDX responses
     - Test empty snapshot list returns `no-snapshots`
     - Test CDX unavailable after retry returns `cdx-unavailable`
     - Test normal list returns snapshots sorted descending with `selected === snapshots[0]`

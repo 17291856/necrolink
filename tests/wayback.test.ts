@@ -1,4 +1,4 @@
-import { fetchCdx, getCachedCdx, fetchSnapshot, decodeHtml, __clearCdxCache } from '../lib/wayback.js';
+import { fetchCdx, getCachedCdx, fetchSnapshot, decodeHtml, __clearCdxCache } from '../lib/wayback';
 
 // Minimal CDX fixture: header row + one entry
 const CDX_FIXTURE = [

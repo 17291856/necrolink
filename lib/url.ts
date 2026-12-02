@@ -1,6 +1,6 @@
 import dns from 'node:dns';
 import { BlockList } from 'node:net';
-import type { NormalizeResult } from './types.js';
+import type { NormalizeResult } from './types';
 
 // Matches any URI with a proper scheme like ftp://, file://, HTTP://, etc.
 const HAS_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.\-]*:\/\//i;

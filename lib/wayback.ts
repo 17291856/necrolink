@@ -1,4 +1,4 @@
-import type { ApiResult, Snapshot } from './types.js';
+import type { ApiResult, Snapshot } from './types';
 
 export type { Snapshot };
 

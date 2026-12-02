@@ -87,3 +87,9 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - `tsc` fails again, in the test file (`dns.LookupAddress` doesn't exist).
 - The Kiro free-plan credits ran out right here (hackathon credits not yet delivered), so the fix was applied by hand: read `err.cause?.code ?? err.code`; no GET retry after a timeout or DNS failure (a dead site no longer costs 16 s); any 2xx is alive; unused response bodies are cancelled. Tests now throw the **real** undici error shape (`TypeError('fetch failed', { cause: { code } })`), plus "no GET retry" call-count checks and a 204 case.
 - Live re-run: **14/14 correct**, every probe under 0.7 s. 82 tests, `tsc` clean. Archive latency is the real-world risk, which is why the fallback and progressive UI matter.
+
+## 10. Task 6: GET /api/seance + Turbopack import fix (Dec 2)
+- Kiro free-plan credits ran out before task 6, so tasks 6–12 are implemented by hand following `.kiro/specs/necrolink/tasks.md` and `design.md` strictly.
+- Implemented `app/api/seance/route.ts` and `tests/seance.test.ts` (7 mocked unit tests covering empty/header-only CDX responses, 503 retry → `cdx-unavailable`, descending sort + `selected === snapshots[0]`, URL normalization, missing URL, and dangerous schemes).
+- Live-verified against the Next.js dev server: DMOZ Taiwan returned 246 snapshots (`20170316101142` selected), blog.yam.com returned 300 (`20170514155807`), wretch.cc returned 300 (`20131210231814`), and an unarchived URL returned `no-snapshots`.
+- **Turbopack import fix**: Next.js 16 Turbopack failed to resolve `.js`-suffixed relative TypeScript imports (meaning `/api/vitals` had been broken inside Next.js even though Vitest passed). Removed `.js` suffixes across `app/`, `lib/`, and `tests/`, and verified `/api/vitals` live (DMOZ → `dead/dns`). 89 tests pass, `npx tsc --noEmit` clean.

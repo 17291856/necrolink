@@ -1,5 +1,5 @@
 import * as fc from 'fast-check';
-import { normalizeUrl, isSsrfBlocked } from '../lib/url.js';
+import { normalizeUrl, isSsrfBlocked } from '../lib/url';
 
 const TRACKING_KEYS = [
   'utm_source',

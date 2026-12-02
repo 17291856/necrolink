@@ -1,7 +1,7 @@
 import dns from 'node:dns/promises';
 import { getDomain } from 'tldts';
-import { normalizeUrl, isSsrfBlocked } from './url.js';
-import type { ApiResult, VitalsResult } from './types.js';
+import { normalizeUrl, isSsrfBlocked } from './url';
+import type { ApiResult, VitalsResult } from './types';
 
 const USER_AGENT = 'Necrolink/1.0 (+https://github.com/necrolink)';
 const PROBE_TIMEOUT_MS = 8_000;

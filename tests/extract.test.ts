@@ -6,8 +6,8 @@ import {
   pickSnapshot,
   visibleTextLength,
   extractContent,
-} from '../lib/extract.js';
-import type { Snapshot } from '../lib/types.js';
+} from '../lib/extract';
+import type { Snapshot } from '../lib/types';
 
 // ─────────────────────────────────────────────────────────────
 // Helpers

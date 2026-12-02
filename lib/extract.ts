@@ -2,8 +2,8 @@ import sanitizeHtml from 'sanitize-html';
 import { DOMParser } from 'linkedom';
 import { Readability } from '@mozilla/readability';
 import { getDomain } from 'tldts';
-import { normalizeUrl } from './url.js';
-import type { Snapshot } from './types.js';
+import { normalizeUrl } from './url';
+import type { Snapshot } from './types';
 
 // ─────────────────────────────────────────────────────────────
 // sanitize-html configuration

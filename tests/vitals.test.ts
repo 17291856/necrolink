@@ -53,7 +53,7 @@ describe('classifyVitals', () => {
     mockDnsEnotfound();
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(undiciError('ENOTFOUND')));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.dmoz.org/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'dns' } });
   });
@@ -63,7 +63,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(404)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://blog.yam.com/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'http-404' } });
   });
@@ -73,7 +73,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(410)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://example.com/gone');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'http-410' } });
   });
@@ -83,7 +83,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(500)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://example.com/error');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'http-500' } });
   });
@@ -99,7 +99,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200))
     );
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.wretch.cc/blog/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'soft-dead' } });
   });
@@ -112,7 +112,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200))
     );
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.geocities.com/SiliconValley/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'soft-dead' } });
   });
@@ -126,7 +126,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200))
     );
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.plurk.com/');
     expect(result).toEqual({ ok: true, data: { status: 'alive', finalUrl: 'https://www.plurk.com/' } });
   });
@@ -137,7 +137,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(403)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.webs-tv.net/');
     expect(result).toEqual({ ok: true, data: { status: 'unknown' } });
   });
@@ -147,7 +147,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(200)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://example.com/');
     expect(result).toEqual({ ok: true, data: { status: 'alive', finalUrl: 'http://example.com' } });
   });
@@ -157,7 +157,7 @@ describe('classifyVitals', () => {
     // Use a private IP literal directly — isSsrfBlocked checks without DNS
     vi.stubGlobal('fetch', vi.fn()); // should not be called
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://192.168.1.1/');
     expect(result).toEqual({ ok: false, reason: 'ssrf-blocked' });
   });
@@ -171,7 +171,7 @@ describe('classifyVitals', () => {
       makeResponse(301, { location: 'http://loop.example.com/redirect' })
     ));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://loop.example.com/start');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'redirect-loop' } });
   });
@@ -184,7 +184,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200))
     );
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.google.com/reader/');
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -197,7 +197,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(429)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://example.com/rate-limited');
     expect(result).toEqual({ ok: true, data: { status: 'unknown' } });
   });
@@ -210,7 +210,7 @@ describe('classifyVitals', () => {
       new DOMException('The operation was aborted.', 'AbortError')
     ));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://slow.example.com/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'timeout' } });
   });
@@ -223,7 +223,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200))
     );
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.altavista.com/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'soft-dead' } });
   });
@@ -234,7 +234,7 @@ describe('classifyVitals', () => {
     const fetchMock = vi.fn().mockRejectedValue(undiciError('EAI_AGAIN'));
     vi.stubGlobal('fetch', fetchMock);
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://www.xuite.net/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'dns' } });
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -247,7 +247,7 @@ describe('classifyVitals', () => {
     );
     vi.stubGlobal('fetch', fetchMock);
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://slow.example.com/');
     expect(result).toEqual({ ok: true, data: { status: 'dead', reason: 'timeout' } });
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -260,7 +260,7 @@ describe('classifyVitals', () => {
       .mockResolvedValue(makeResponse(200));
     vi.stubGlobal('fetch', fetchMock);
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://flaky.example.com/');
     expect(result).toEqual({ ok: true, data: { status: 'alive', finalUrl: 'http://flaky.example.com' } });
     expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -270,7 +270,7 @@ describe('classifyVitals', () => {
     mockDnsOk();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(makeResponse(204)));
 
-    const { classifyVitals } = await import('../lib/vitals.js');
+    const { classifyVitals } = await import('../lib/vitals');
     const result = await classifyVitals('http://example.com/empty');
     expect(result.ok && result.data.status).toBe('alive');
   });

@@ -1,4 +1,4 @@
-import { classifyVitals } from '../../../lib/vitals.js';
+import { classifyVitals } from '../../../lib/vitals';
 
 export const maxDuration = 60;
 
