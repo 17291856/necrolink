@@ -62,3 +62,16 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Live check through the real code: `tw.yahoo.com` 2003 now decodes to title "Yahoo!奇摩", 825 CJK characters, 0 replacement characters.
 - The live check also caught a **spec bug** that mocked tests never could: CDX `limit=300` returns the *oldest* 300 captures. For blog.yam.com that meant "newest snapshot = 2007" when the real last capture is 2017. CDX needs `limit=-300` for the latest 300. One-character fix, applied by hand to the code, `tasks.md` and `design.md`.
 - Lesson: mocks prove the code does what the spec says; only a real request proves the spec is right.
+
+## 8. Task 4: extraction + sanitization
+- Kiro wrote `lib/extract.ts` and 4 PBTs (no dangerous elements, `rel` on every link, every image routed through Wayback `im_`, `pickSnapshot` picks newest qualifying) in 3.5 min, 4.91 credits. 51 tests green.
+- Review ran the full pipeline on hostile HTML: `<script>`, `onerror`, `javascript:` links, `<iframe>`, `<form>`, `<style>`, inline SVG script, and an attribute-escape trick (`alt="&quot;&gt;&lt;img onerror…"`) all neutralized. ✅
+- Ran it on real snapshots (DMOZ Taiwan 2017, Yahoo!奇摩 2003 in Big5, blog.yam.com 2017). Found:
+  - `tsc` fails: `article.content` can be `null` → would break `next build` on deploy. Tests alone (vitest strips types) didn't catch it.
+  - `charCount` counts raw whitespace (DMOZ: 14,415 "chars" for ~1,000 visible), and the fallback branch counts HTML *markup* length. The "≥ 200 chars of real content" rule that drives snapshot fallback was effectively always true.
+  - Empty title when Readability can't find one (blog.yam.com) even though the page has `<title>`.
+  - Protocol-relative links (`//other.site/x`) were treated as same-site.
+- **Demo data surprise**: the hero page (DMOZ Regional/Asia/Taiwan) has *no* site listings at all. It is a category hub; its 11 "outbound links" are DMOZ's search-elsewhere box. The extractor was right; our fixture notes were wrong. Recorded better candidates in `docs/demo-urls.md`; final hero pick deferred until autopsy (task 8) can measure real dead rates.
+- Kiro's fix pass (7m 52s, 6.18 credits) applied all four fixes, moved sanitization to the very last step, and added Property 5b (full-pipeline sanitization PBT). Mid-run, its own tests showed linkedom returns `body = null` for HTML fragments; it debugged that itself with a scratch script and fixed `visibleTextLength`. 58 tests, `tsc` clean.
+- Live re-check: DMOZ charCount now 1,020 (was 14,415 / 0). But `blog.yam.com` 2017 still crashes in `rewriteLinks` (`doc.documentElement` is null for that fragment). Same root cause as the one Kiro fixed, in a second place. Sent as a follow-up.
+- Also observed: the 2003 Yahoo!奇摩 snapshot took 22.7 s, over the 20 s archive timeout. Archive latency is the real-world risk, which is why the fallback and progressive UI matter.

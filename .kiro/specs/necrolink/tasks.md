@@ -64,7 +64,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
   - [x]* 3.2 Write unit tests for cache hit/miss (assert second call to `fetchCdx` for same URL does not call fetch again)
     - _Requirements: 9.5_
 
-- [-] 4. Implement `lib/extract.ts` (Readability, sanitization, link rewriting, outbound link extraction)
+- [x] 4. Implement `lib/extract.ts` (Readability, sanitization, link rewriting, outbound link extraction)
   - Define `SANITIZE_CONFIG` for `sanitize-html`:
     - `allowedTags`: `p`, `h1`–`h6`, `a`, `ul`, `ol`, `li`, `blockquote`, `pre`, `code`, `strong`, `em`, `b`, `i`, `u`, `s`, `table`, `thead`, `tbody`, `tr`, `th`, `td`, `img`, `figure`, `figcaption`, `dl`, `dt`, `dd`, `hr`, `br`, `span`, `div`, `section`, `article`
     - `allowedAttributes`: `a: ['href','title']`, `img: ['src','alt','title','width','height']`, `td/th: ['colspan','rowspan']`
@@ -91,16 +91,16 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
   - Export `pickSnapshot(snapshots: Snapshot[], getCharCount: (s: Snapshot) => number): Snapshot | null`:
     - Iterate snapshots (assumed sorted descending); check the first 3 only
     - Return the first with `getCharCount(s) >= 200`; return `null` if none qualify
-  - [ ] 4.1 Write PBT: sanitization strips all dangerous content — no `<script>`, `<iframe>`, `on*`, `javascript:`, `<form>`, `<style>` in output (100 runs)
+  - [x] 4.1 Write PBT: sanitization strips all dangerous content — no `<script>`, `<iframe>`, `on*`, `javascript:`, `<form>`, `<style>` in output (100 runs)
     - **Property 5: Sanitized HTML contains no dangerous elements or attributes**
     - **Validates: Requirements 7.1, 7.2, 7.4, 12.1**
-  - [ ] 4.2 Write PBT: all `<a>` elements carry `rel="noopener noreferrer nofollow"` after sanitization (100 runs)
+  - [x] 4.2 Write PBT: all `<a>` elements carry `rel="noopener noreferrer nofollow"` after sanitization (100 runs)
     - **Property 6: All `<a>` elements in sanitized output carry noopener/noreferrer/nofollow**
     - **Validates: Requirements 7.3**
-  - [ ] 4.3 Write PBT: all `<img src>` values start with `https://web.archive.org/web/...im_/` after `rewriteLinks` (100 runs using `fc.webUrl()` for image src values and a 14-char timestamp string)
+  - [x] 4.3 Write PBT: all `<img src>` values start with `https://web.archive.org/web/...im_/` after `rewriteLinks` (100 runs using `fc.webUrl()` for image src values and a 14-char timestamp string)
     - **Property 7: Image sources in resurrected content resolve through Wayback image proxy**
     - **Validates: Requirements 4.4**
-  - [ ] 4.4 Write PBT: `pickSnapshot` returns newest candidate with charCount ≥ 200; returns `null` if none of first 3 qualify (200 runs using injected `getCharCount` and `fc.date`-derived 14-digit timestamps)
+  - [x] 4.4 Write PBT: `pickSnapshot` returns newest candidate with charCount ≥ 200; returns `null` if none of first 3 qualify (200 runs using injected `getCharCount` and `fc.date`-derived 14-digit timestamps)
     - **Property 4: `pickSnapshot` returns the newest candidate with sufficient content**
     - **Validates: Requirements 3.2, 3.3, 3.10, 12.3**
 

@@ -11,6 +11,22 @@
     "2.3 Write PBT: tracking parameters are stripped — inject any subset of tracking keys into `fc.webUrl()` and assert none appear in normalized output (100 runs)": {
       "status": "passed",
       "lastRunTimestamp": 1796168956539
+    },
+    "4.1 Write PBT: sanitization strips all dangerous content — no `<script>`, `<iframe>`, `on*`, `javascript:`, `<form>`, `<style>` in output (100 runs)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796173739723
+    },
+    "4.2 Write PBT: all `<a>` elements carry `rel=\"noopener noreferrer nofollow\"` after sanitization (100 runs)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796173743804
+    },
+    "4.3 Write PBT: all `<img src>` values start with `https://web.archive.org/web/...im_/` after `rewriteLinks` (100 runs using `fc.webUrl()` for image src values and a 14-char timestamp string)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796173747834
+    },
+    "4.4 Write PBT: `pickSnapshot` returns newest candidate with charCount ≥ 200; returns `null` if none of first 3 qualify (200 runs using injected `getCharCount` and `fc.date`-derived 14-digit timestamps)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796173751981
     }
   },
   "executionHistory": {
@@ -101,6 +117,59 @@
         "executionId": "d98e967b-aea1-43b9-95e0-9b87903748b2",
         "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
         "timestamp": 1796173568355
+      },
+      {
+        "executionId": "d98e967b-aea1-43b9-95e0-9b87903748b2",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796173768698
+      }
+    ],
+    "4.1 Write PBT: sanitization strips all dangerous content — no `<script>`, `<iframe>`, `on*`, `javascript:`, `<form>`, `<style>` in output (100 runs)": [
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174039350
+      },
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174425609
+      }
+    ],
+    "4.2 Write PBT: all `<a>` elements carry `rel=\"noopener noreferrer nofollow\"` after sanitization (100 runs)": [
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174428712
+      },
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174432461
+      }
+    ],
+    "4.3 Write PBT: all `<img src>` values start with `https://web.archive.org/web/...im_/` after `rewriteLinks` (100 runs using `fc.webUrl()` for image src values and a 14-char timestamp string)": [
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174435842
+      },
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174439210
+      }
+    ],
+    "4.4 Write PBT: `pickSnapshot` returns newest candidate with charCount ≥ 200; returns `null` if none of first 3 qualify (200 runs using injected `getCharCount` and `fc.date`-derived 14-digit timestamps)": [
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174442428
+      },
+      {
+        "executionId": "43e2122d-b857-40a9-80a1-311ad85db179",
+        "chatSessionId": "sess_f23ef7e6-a14c-4e36-95ec-668bae06a53c",
+        "timestamp": 1796174445749
       }
     ]
   }
