@@ -98,3 +98,8 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 - Added optional `timeoutMs` parameter to `fetchSnapshot` in `lib/wayback.ts` so the route's 50 s total budget caps each attempt at `min(20 s, remainingBudget)`.
 - Implemented `lib/resurrect.ts` (`isValidTimestamp`, `parseTimestampToIso`, `resurrectWithFallback`) and `app/api/resurrect/route.ts` (`maxDuration = 60`). Warms the CDX cache when cold (for `/r/<url>` permalink loads), tries up to 2 earlier cached snapshots if extracted content is under 200 visible chars, and returns the best non-empty sanitized fallback when all 3 attempts are short.
 - Added 13 mocked unit/route tests in `tests/resurrect.test.ts` (including task 7.1 fallback scenario, cold-cache warming, 3-attempt cap, error states, and query validation). 102 tests pass, `npx tsc --noEmit` clean.
+
+## 12. Task 8: POST /api/autopsy (Dec 2)
+- Added `findLatestSnapshot(url)` to `lib/wayback.ts` using `https://archive.org/wayback/available?url=` with an 8 s timeout, 1 retry on 503/504, and an in-memory `avail:` cache cleared by `__clearCdxCache()`.
+- Implemented `lib/autopsy.ts` (`checkLinks`) and `app/api/autopsy/route.ts` (`maxDuration = 60`, max 10 URLs per batch). Reuses `classifyVitals` for all redirect/soft-dead/SSRF rules, enforces max 6 concurrent probes with an in-house semaphore, caps each link at 25 s, and isolates per-link failures as `unknown`.
+- Added 12 tests in `tests/autopsy.test.ts` covering all four `LinkStatus` outcomes (`alive`, `unknown`, `dead`, `dead-with-archive`), soft-dead archive lookup, SSRF isolation, concurrency cap (`<= 6`), route validation, and Property 8 (`fc.asyncProperty`, 50 runs). 114 tests pass, `npx tsc --noEmit` clean.

@@ -5,10 +5,13 @@ export type { Snapshot };
 const USER_AGENT = 'Necrolink/1.0 (+https://github.com/necrolink)';
 const CDX_TIMEOUT_MS = 20_000;
 const SNAPSHOT_TIMEOUT_MS = 20_000;
+const AVAILABLE_TIMEOUT_MS = 8_000;
 const RETRY_DELAY_MS = 1_000;
 
 // Module-level in-memory cache: key = `cdx:<url>`
 const cdxCache = new Map<string, Snapshot[]>();
+// Module-level availability cache: key = `avail:<url>`
+const availabilityCache = new Map<string, Snapshot | null>();
 
 function makeCacheKey(url: string): string {
   return `cdx:${url}`;
@@ -194,9 +197,90 @@ export async function fetchSnapshot(
   }
 }
 
+interface AvailableApiResponse {
+  archived_snapshots?: {
+    closest?: {
+      available?: boolean;
+      url?: string;
+      timestamp?: string;
+      status?: string | number;
+    };
+  };
+}
+
+async function availableRequest(url: string): Promise<Response> {
+  const endpoint = `https://archive.org/wayback/available?url=${encodeURIComponent(url)}`;
+  return fetch(endpoint, {
+    headers: { 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(AVAILABLE_TIMEOUT_MS),
+  });
+}
+
 /**
- * Clear the in-memory CDX cache. For testing only.
+ * Lightweight Wayback availability lookup for link autopsy.
+ * Uses archive.org's `/wayback/available` endpoint with an 8 s timeout,
+ * 1 retry on 503/504, and an in-memory cache.
+ */
+export async function findLatestSnapshot(url: string): Promise<ApiResult<Snapshot | null>> {
+  const cacheKey = `avail:${url}`;
+  if (availabilityCache.has(cacheKey)) {
+    return { ok: true, data: availabilityCache.get(cacheKey) ?? null };
+  }
+
+  let res: Response;
+  try {
+    res = await availableRequest(url);
+  } catch {
+    return { ok: false, reason: 'cdx-unavailable' };
+  }
+
+  if (res.status === 503 || res.status === 504) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    try {
+      res = await availableRequest(url);
+    } catch {
+      return { ok: false, reason: 'cdx-unavailable' };
+    }
+    if (res.status === 503 || res.status === 504) {
+      return { ok: false, reason: 'cdx-unavailable' };
+    }
+  }
+
+  if (!res.ok) {
+    return { ok: false, reason: 'cdx-unavailable' };
+  }
+
+  let body: AvailableApiResponse;
+  try {
+    body = (await res.json()) as AvailableApiResponse;
+  } catch {
+    return { ok: false, reason: 'cdx-unavailable' };
+  }
+
+  const closest = body?.archived_snapshots?.closest;
+  if (
+    closest?.available === true &&
+    typeof closest.timestamp === 'string' &&
+    /^\d{14}$/.test(closest.timestamp) &&
+    (!closest.status || String(closest.status) === '200')
+  ) {
+    const snapshot: Snapshot = {
+      timestamp: closest.timestamp,
+      url: typeof closest.url === 'string' && closest.url.length > 0 ? closest.url : url,
+      length: 0,
+    };
+    availabilityCache.set(cacheKey, snapshot);
+    return { ok: true, data: snapshot };
+  }
+
+  availabilityCache.set(cacheKey, null);
+  return { ok: true, data: null };
+}
+
+/**
+ * Clear the in-memory CDX and availability caches. For testing only.
  */
 export function __clearCdxCache(): void {
   cdxCache.clear();
+  availabilityCache.clear();
 }

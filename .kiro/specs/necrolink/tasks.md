@@ -167,7 +167,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - Mock `fetchSnapshot` and `getCachedCdx`
     - _Requirements: 3.2, 4.7, 4.8, 4.9, 12.3_
 
-- [ ] 8. Implement `POST /api/autopsy`
+- [x] 8. Implement `POST /api/autopsy`
   - Create `app/api/autopsy/route.ts`:
     - `export const maxDuration = 60`
     - Parse `{ urls, originalUrl, timestamp }` from JSON body; validate `urls.length <= 10`
@@ -181,7 +181,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
         - no snapshot → `dead`
     - Any individual probe exception → `{ url, status: 'unknown' }` (do not fail the batch)
     - Return `{ ok: true, data: AutopsyResult[] }`
-  - [ ]* 8.1 Write unit tests covering all four `LinkStatus` paths (mocked fetch + mocked CDX)
+  - [x]* 8.1 Write unit tests covering all four `LinkStatus` paths (mocked fetch + mocked CDX)
     - `alive`: mock returns 200
     - `unknown`: mock returns 403
     - `dead`: mock returns ENOTFOUND + empty CDX response
