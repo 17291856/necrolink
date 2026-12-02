@@ -112,3 +112,7 @@ Raw notes for the Devpost "How we used Kiro" write-up. Newest at the bottom.
 
 ## 14. Task 11: README.md (Dec 2)
 - Replaced the `create-next-app` boilerplate `README.md` with Necrolink documentation: 5-step séance overview, honest Kiro usage summary (Steering, Spec, PBTs, Tasks 1–5 in Kiro + Tasks 6–12 by hand to spec), tech stack table, local development/verification commands, Internet Archive attribution, and MIT license badge.
+
+## 15. Task 12: Production readiness check (Dec 2)
+- Verified `npx tsc --noEmit` (0 errors), `npm run lint` (0 errors, 0 warnings), `npx vitest run` (9 test files, 118/118 tests passing), and `npm run build` (`/` static, `/api/*` dynamic, `/r/[...url]` partial prerender).
+- Verified the production server (`next start -p 3000`) locally: `GET /` (200), `GET /r/http%3A%2F%2Fwww.dmoz.org%2FRegional%2FAsia%2FTaiwan%2F` (200), `GET /api/seance` (400 `missing-url`), `GET /api/resurrect` (400 `missing-timestamp`), and `POST /api/autopsy` with 11 URLs (400 `too-many-urls`).

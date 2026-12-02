@@ -246,7 +246,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
   - MIT license badge
   - _Requirements: none (non-code artifact — README only)_
 
-- [ ] 12. Production readiness check
+- [x] 12. Production readiness check
   - Run `npm run build` and fix every type and lint error until it succeeds
   - Run `npm test -- --run` and make sure all required tests pass
   - Run the app with `npm run start` and manually check the DMOZ Taiwan example end to end (vitals → séance → resurrection → autopsy)
