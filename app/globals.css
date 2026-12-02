@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
@@ -12,15 +12,147 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.necrolink-bg {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(60rem 30rem at 50% -6rem, rgba(52, 211, 153, 0.11), transparent 70%),
+    radial-gradient(45rem 28rem at 85% 12%, rgba(245, 158, 11, 0.08), transparent 65%);
+}
+
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+.necrolink-prose {
+  color: #e4e4e7;
+  line-height: 1.75;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.necrolink-prose h1,
+.necrolink-prose h2,
+.necrolink-prose h3,
+.necrolink-prose h4,
+.necrolink-prose h5,
+.necrolink-prose h6 {
+  color: #fafafa;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+.necrolink-prose h1 { font-size: 1.75rem; }
+.necrolink-prose h2 { font-size: 1.4rem; }
+.necrolink-prose h3 { font-size: 1.15rem; }
+
+.necrolink-prose p,
+.necrolink-prose ul,
+.necrolink-prose ol,
+.necrolink-prose blockquote,
+.necrolink-prose pre,
+.necrolink-prose table {
+  margin-bottom: 1em;
+}
+
+.necrolink-prose ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.necrolink-prose ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.necrolink-prose a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.necrolink-prose a:hover {
+  color: #6ee7b7;
+}
+
+.necrolink-prose blockquote {
+  border-left: 3px solid rgba(52, 211, 153, 0.5);
+  padding-left: 1rem;
+  color: #d4d4d8;
+  font-style: italic;
+}
+
+.necrolink-prose pre {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+  overflow-x: auto;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.necrolink-prose code {
+  background-color: #18181b;
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+}
+
+.necrolink-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.necrolink-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.necrolink-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.necrolink-prose th,
+.necrolink-prose td {
+  border: 1px solid #27272a;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.necrolink-prose th {
+  background-color: #18181b;
+  color: #fafafa;
+}
+
+.necrolink-prose hr {
+  border-color: #27272a;
+  margin: 1.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

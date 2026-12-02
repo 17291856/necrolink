@@ -1,4 +1,3 @@
-import dns from 'node:dns/promises';
 import { getDomain } from 'tldts';
 import { normalizeUrl, isSsrfBlocked } from './url';
 import type { ApiResult, VitalsResult } from './types';

@@ -188,7 +188,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - `dead-with-archive`: mock returns 404 + CDX response with one snapshot
     - _Requirements: 5.5–5.13, 8.4, 12.7_
 
-- [ ] 9. Build UI components and Summon screen
+- [x] 9. Build UI components and Summon screen
   - `components/Candle.tsx`:
     - Props: `stage: 'vitals' | 'seance' | 'resurrect' | 'autopsy'`, `label: string`
     - Rotating ritual-circle SVG using Tailwind `animate-spin`
@@ -223,7 +223,7 @@ Implement Necrolink as a Next.js (App Router) + TypeScript application deployed 
     - Visible focus indicators on all interactive elements; color-contrast ≥ 4.5:1
     - _Requirements: 1.5, 2.11, 3.5, 3.6, 4.6–4.8, 5.4, 6.3, 10.1–10.4, 11.1–11.7_
 
-- [ ] 10. Implement permalink route and Export feature
+- [x] 10. Implement permalink route and Export feature
   - `app/r/[...url]/page.tsx`:
     - `await params` (Next.js 15+ — `params` is a Promise)
     - Reconstruct original URL: join slug segments with `/`, then replace first `http:/` that is not `http://` with `http://`
