@@ -16,6 +16,16 @@ Probed on 2026-12-01 (Taiwan). Use these as fixtures for the vitals classifier a
 
 Backup hero: `http://www.dmoz.org/Arts/Animation/` (last good `20170313135816`, 20 outbound links).
 
+## Hero decision (Dec 3, measured through the real UI + API)
+
+**Hero: `http://www.dmoz.org/Regional/Asia/Taiwan/`, then click the 2007-01-10 snapshot (`20070110032113`) on the timeline.**
+Autopsy of the first 10 outbound links: **7 dead** (5 unarchived, 2 with an archive copy), 1 alive (Google), 2 unknown (a9, Clusty). Story: "the search engines DMOZ recommended in 2007 are mostly gone".
+Verdicts spot-checked against curl: AOL legacy path 404, Ask/Gigablast DNS gone, MSN/AltaVista redirect to another engine's search page (soft-dead), Wisenut 404.
+
+Other candidates measured (first 10 links, 2017 snapshots): News_and_Media 4 alive / 5 dead / 1 unknown; Travel_and_Tourism 5 alive / 5 dead; Arts/Animation 3 alive / 5 dead-with-archive / 2 unknown. The 2007 page has the highest dead rate and the best "time travel" moment.
+
+Video flow: type DMOZ Taiwan, Summon, "Confirmed dead (dns)", timeline, click 2007, resurrected article, tombstones, "View archived version", Download Markdown.
+
 ## Vitals classifier fixtures
 
 | URL | Live behaviour | Expected verdict | Archive |
