@@ -32,7 +32,7 @@ Necrolink was developed for **Kiroween 2026** (Resurrection category + Best Stud
 - **Spec Workflow (`.kiro/specs/necrolink/`)**: Generated and refined `requirements.md` (EARS format, 2 rounds), `design.md` (architecture, sequence diagrams, 8 correctness properties, 2 rounds), and `tasks.md` (12 backend-first tasks).
 - **Tasks 1–5 in Kiro + Tasks 6–12 Hand-Implemented to Spec**: Tasks 1–5 (scaffold, URL normalizer + SSRF guard, Wayback client, extraction + sanitization, vitals classifier) were built in Kiro until free-plan credits ran out; Tasks 6–12 were completed by hand following `.kiro/specs/necrolink/tasks.md` and `design.md` strictly.
 - **Property-Based Testing (`fast-check`)**: Validates universal invariants including URL normalization idempotence, valid URL output, tracking parameter stripping, `pickSnapshot` selection, HTML sanitization safety, `rel="noopener noreferrer nofollow"` enforcement, Wayback image proxy rewriting, and `200` → `alive` autopsy classification.
-- **Agent Hooks & Probing**: Real-world probing against legacy Taiwanese & global dead URLs (`docs/demo-urls.md`) uncovered soft-death redirects, `limit=-300` CDX ordering, Big5 decoding, pre-`<!DOCTYPE>` `<meta refresh>` quirks, and `undici` `err.cause.code` DNS error shapes.
+- **Real-world probing (not Kiro hooks / MCP)**: Kiro hooks and MCP were *not* used. Instead, probing legacy Taiwanese & global dead URLs (`docs/demo-urls.md`) uncovered soft-death redirects, `limit=-300` CDX ordering, Big5 decoding, pre-`<!DOCTYPE>` `<meta refresh>` quirks, and `undici` `err.cause.code` DNS error shapes. Each finding became a Kiro prompt or a hand fix, logged in the journey.
 
 ---
 
