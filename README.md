@@ -5,7 +5,7 @@
 Paste a dead URL. Necrolink summons its last living snapshot from the Internet Archive, resurrects it as a clean, modern, readable page, and performs an autopsy on every outbound link it contained.
 
 > **Live Demo:** https://necrolink-alpha.vercel.app  
-> **Demo Preview:** _Screenshot / GIF placeholder — add recording before Devpost submission_
+> **Demo Video:** https://youtu.be/A1azjaSbrIM  
 
 ---
 

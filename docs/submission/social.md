@@ -4,7 +4,7 @@
 #KiroweenHackathon26 Links die. I built Necrolink to bring them back: paste a dead URL, get the page from the Wayback Machine as a clean reading view, plus an autopsy of every link on it. DMOZ Taiwan in 2007: 7 of its first 10 outbound links are dead today. Built with @kirodotdev.
 Demo: https://necrolink-alpha.vercel.app
 Code: https://github.com/17291856/necrolink
-<ATTACH VIDEO OR 30s CLIP>
+Video: https://youtu.be/A1azjaSbrIM
 
 ## LinkedIn (longer)
 #KiroweenHackathon26
@@ -17,4 +17,4 @@ What I took away from building it with Kiro: when an agent writes the code, revi
 
 Demo: https://necrolink-alpha.vercel.app
 Code (MIT): https://github.com/17291856/necrolink
-<VIDEO LINK>
+Video: https://youtu.be/A1azjaSbrIM

@@ -5,7 +5,7 @@
 **Category:** Resurrection (+ Best Student Project)
 **Live demo:** https://necrolink-alpha.vercel.app
 **Code:** https://github.com/17291856/necrolink (MIT)
-**Video:** <PASTE YOUTUBE URL>
+**Video:** https://youtu.be/A1azjaSbrIM
 
 ## Inspiration
 Links die quietly. DMOZ, the directory that organised the early web, shut down in 2017. Every page that linked to it, and every page it linked to, now ends in an error. The Internet Archive has most of that history, but getting from "404" to "readable page" is slow and awkward, and nobody tells you which of the other links on the page are dead too. I grew up on the Taiwanese web of Wretch, Yam and Kimo, so I wanted a tool that treats dead links as something to resurrect, not just report.
