@@ -40,3 +40,6 @@ next-env.d.ts
 # private notes (not for the public repo)
 作戰計畫.md
 HANDOFF.md
+
+# local video render
+video/
